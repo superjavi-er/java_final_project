@@ -71,8 +71,12 @@ public class FireBender extends Bender {
         }
         log(getName() + " unleashes an Inferno Burst!");
         dealDamage(28, target);
-        log(getName() + " is singed by the blast.");
-        takeDamage(INFERNO_RECOIL);
+        // Only take recoil if the target is still standing, so both fighters
+        // can never be knocked out by the same move (which made the winner wrong).
+        if (target.isAlive()) {
+            log(getName() + " is singed by the blast.");
+            takeDamage(INFERNO_RECOIL);
+        }
         return true;
     }
 }
